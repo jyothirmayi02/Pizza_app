@@ -3,17 +3,26 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const authRoutes = require("./routes/auth");
-
+const auth = require("./middleware/auth");
+const ingredientRoutes = require("./routes/ingredients");
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use("/api/ingredients", ingredientRoutes);
+
 
 app.get("/", (req,res)=>{
   res.send("API Running");
 });
 
+app.get("/api/test", auth, (req,res)=>{
+  res.json({
+    msg:"Protected data",
+    user:req.user
+  });
+});
 mongoose.connect(process.env.MONGO_URI)
 .then(()=>console.log("MongoDB Connected"))
 .catch(err=>console.log(err));
