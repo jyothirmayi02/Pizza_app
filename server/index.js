@@ -5,13 +5,14 @@ const cors = require("cors");
 const authRoutes = require("./routes/auth");
 const auth = require("./middleware/auth");
 const ingredientRoutes = require("./routes/ingredients");
+const pizzaRoutes = require("./routes/pizza");
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/ingredients", ingredientRoutes);
-
+app.use("/api/pizza", pizzaRoutes);
 
 app.get("/", (req,res)=>{
   res.send("API Running");
